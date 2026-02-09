@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heartyy hearrttt 💖</title>
+    <!-- Fancy font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /* Gradient background */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffc1cc, #ff9ec3, #ff6699);
+            text-align: center;
+        }
+
+        /* Fancy title with shadow and glow */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            color: #ff1a75;
+            text-shadow: 0 0 10px #ffb3d9, 2px 2px #ff66b3;
+            margin-top: 50px;
+        }
+
+        /* Glowing paragraph message */
+        p {
+            font-size: 1.5em;
+            color: #ff4d6d;
+            text-shadow: 0 0 8px #ffb3d9;
+            margin: 20px 30px;
+        }
+
+        /* Upgraded music button */
+        button {
+            font-size: 1.2em;
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            background: #ff6699;
+            color: white;
+            cursor: pointer;
+            box-shadow: 2px 2px 10px #ff99bb;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        button:hover {
+            background: #ff1a75;
+            transform: scale(1.1);
+            box-shadow: 2px 2px 20px #ffb3d9;
+        }
+
+        /* Floating stickers */
+        .sticker {
+            width: 120px;
+            margin: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Floating GIFs */
+        .gif {
+            width: 200px;
+            margin: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #ffb3d9;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Float animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Falling hearts */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            transform: rotate(45deg);
+            animation: fall linear infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { left: 10px; top: 0; }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity:1; }
+            50% { transform: rotate(180deg); }
+            100% { transform: translateY(900px) rotate(360deg); opacity:0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💖 Happy Valentine’s Day, Aba 💕</h1>
+
+    <p>You really make my heart so happy. I feel so lucky to have you. Love you so much. happy heartt hearrtt❤️</p>
+
+    <!-- Stickers -->
+    <img src="heart.png" alt="Heart Sticker 1" class="sticker">
+    <img src="heart2.png" alt="Heart Sticker 2" class="sticker">
+
+    <!-- GIFs -->
+    <img src="valentine1.gif" alt="Valentine GIF 1" class="gif">
+    <img src="valentine2.gif" alt="Valentine GIF 2" class="gif">
+    <img src="valentine3.gif" alt="Valentine GIF 3" class="gif">
+
+    <!-- Music button -->
+    <div>
+        <button onclick="playMusic()">▶️ Play Music</button>
+        <audio id="song">
+            <source src="glue.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Falling hearts script -->
+    <script>
+        function playMusic() {
+            document.getElementById("song").play();
+        }
+
+        const body = document.body;
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+
+            // Random position
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+
+            // Random size
+            const size = Math.random() * 30 + 10;
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+
+            // Random color
+            const colors = ['#ff4d6d', '#ff9999', '#ff1a75', '#ff66b3', '#ffb3d9', '#ff0000', '#ff80aa'];
+            heart.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+            // Random speed
+            heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+
+            body.appendChild(heart);
+
+            // Remove heart after falling
+            setTimeout(() => { heart.remove(); }, 7000);
+        }
+
+        // Generate hearts frequently for lively effect
+        setInterval(createHeart, 150);
+    </script>
+
+</body>
+</html>
